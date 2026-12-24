@@ -2,6 +2,8 @@
 
 End-to-end machine learning project analyzing **100,000 telecom customer records** across **100 features** to predict customer churn and identify high-risk segments for retention.
 
+- **Live Streamlit App:** [telecom-customer-churn](https://breshmabegum-telecom-customer-churn-app-j8cqx6.streamlit.app/)
+
 ## Dataset
 - **Source:** [Kaggle — Telecom customer (abhinav89)](https://www.kaggle.com/datasets/abhinav89/telecom-customer)
 - **Size:** 100,000 rows × 100 columns
@@ -11,10 +13,10 @@ End-to-end machine learning project analyzing **100,000 telecom customer records
 
 | Model | Test Accuracy | ROC-AUC | Precision | Recall | F1-Score |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | 58.64% | 0.614 | 58.53% | 56.75% | 0.576 |
-| **Decision Tree** (`max_depth=8`) | **59.90%** | **0.639** | 59.54% | 59.61% | 0.596 |
-
-> **Note:** On a noisy, real-world 100k dataset with a nearly 50/50 class balance, Logistic Regression and Decision Tree serve as strong baselines. Next steps include XGBoost/LightGBM and hyperparameter tuning.
+| Logistic Regression (baseline) | 58.64% | 0.614 | 58.53% | 56.75% | 0.576 |
+| Decision Tree (`max_depth=8`) | 59.90% | 0.639 | 59.54% | 59.61% | 0.596 |
+| Random Forest (`max_depth=12`) | 61.69% | 0.672 | 60.69% | **64.44%** | 0.625 |
+| **HistGradientBoosting (Best)** | **63.45%** | **0.691** | **62.86%** | 64.16% | **0.635** |
 
 ## Customer Segmentation (K-Means, k=4)
 Clustered using 5 behavioral features: `rev_Mean`, `mou_Mean`, `totmrc_Mean`, `months`, `eqpdays`.
@@ -31,6 +33,7 @@ Clustered using 5 behavioral features: `rev_Mean`, `mou_Mean`, `totmrc_Mean`, `m
 pip install -r requirements.txt
 # Place Telecom_customer churn.csv in the same folder
 python telecom_churn_pipeline.py
+streamlit run app.py
 ```
 
 ## Author
