@@ -7,20 +7,20 @@ st.set_page_config(
 )
 
 st.title("Telecom Customer Churn Prediction & Segmentation")
-st.caption("Built by Reshma Begum | 100,000 Customer Records | 100 Features | Python & Scikit-learn")
+st.caption("Built by Reshma Begum | 50,000 Real Customer Records | 15 Key Features | Python & Scikit-learn")
 
 col1, col2, col3, col4 = st.columns(4)
-col1.metric("Total Customers", "100,000")
+col1.metric("Total Customers", "50,000")
 col2.metric("Overall Churn Rate", "49.56%")
-col3.metric("Best Model (HistGradientBoosting)", "63.45% Acc")
-col4.metric("Best ROC-AUC", "0.691")
+col3.metric("Best Model (HistGradientBoosting)", "62.62% Acc")
+col4.metric("Best ROC-AUC", "0.679")
 
 st.divider()
 
 tab1, tab2, tab3 = st.tabs(["Model Results", "Customer Segments (K-Means)", "Churn Risk Estimator"])
 
 with tab1:
-    st.subheader("Model Comparison (80:20 Stratified Split)")
+    st.subheader("Model Comparison (80:20 Stratified Split, 15 Key Features)")
     model_df = pd.DataFrame({
         "Model": [
             "Logistic Regression",
@@ -28,26 +28,26 @@ with tab1:
             "Random Forest (max_depth=12)",
             "HistGradientBoosting (Best)",
         ],
-        "Test Accuracy (%)": [58.64, 59.90, 61.69, 63.45],
-        "ROC-AUC": [0.614, 0.639, 0.672, 0.691],
-        "Precision (%)": [58.53, 59.54, 60.69, 62.86],
-        "Recall (%)": [56.75, 59.61, 64.44, 64.16],
-        "F1-Score": [0.576, 0.596, 0.625, 0.635],
+        "Test Accuracy (%)": [57.34, 59.61, 62.59, 62.62],
+        "ROC-AUC": [0.604, 0.639, 0.670, 0.679],
+        "Precision (%)": [57.13, 58.97, 60.98, 61.65],
+        "Recall (%)": [55.77, 60.84, 68.08, 65.01],
+        "F1-Score": [0.564, 0.599, 0.643, 0.633],
     })
     st.dataframe(model_df, use_container_width=True, hide_index=True)
     st.bar_chart(model_df.set_index("Model")[["Test Accuracy (%)", "Precision (%)", "Recall (%)"]])
     st.info(
-        "HistGradientBoosting achieved a +4.81% accuracy improvement and +0.077 ROC-AUC gain over the "
-        "Logistic Regression baseline on this noisy, real-world 100k dataset."
+        "Using just 15 core business features on 50,000 real records, HistGradientBoosting achieved a "
+        "+5.28% accuracy improvement and +0.075 ROC-AUC gain over the Logistic Regression baseline."
     )
 
 with tab2:
     st.subheader("K-Means Clustering (k=4)")
     st.write("Features used: `rev_Mean`, `mou_Mean`, `totmrc_Mean`, `months`, `eqpdays`")
     seg_df = pd.DataFrame({
-        "Segment": ["Segment 0", "Segment 1", "Segment 2", "Segment 3 (Highest Risk)"],
-        "Customers": [43632, 5012, 27716, 23640],
-        "Churn Rate (%)": [49.40, 44.81, 45.99, 55.05],
+        "Segment": ["Segment 0", "Segment 1 (Highest Risk)", "Segment 2", "Segment 3"],
+        "Customers": [21405, 11942, 2661, 13992],
+        "Churn Rate (%)": [49.56, 55.23, 44.01, 45.78],
     })
     st.dataframe(seg_df, use_container_width=True, hide_index=True)
     st.bar_chart(seg_df.set_index("Segment")[["Churn Rate (%)"]])

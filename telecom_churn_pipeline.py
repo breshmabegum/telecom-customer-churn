@@ -7,7 +7,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.cluster import KMeans
 from sklearn.metrics import accuracy_score, roc_auc_score, f1_score, precision_score, recall_score
 
-path = r"C:\Users\Reshma\.gemini\antigravity\scratch\telecom_churn\Telecom_customer churn.csv"
+path = r"C:\Users\Reshma\.gemini\antigravity\scratch\telecom_churn\Telecom_customer churn_50k.csv"
 df = pd.read_csv(path)
 print(f"ROWS: {df.shape[0]:,}, COLS: {df.shape[1]}")
 
